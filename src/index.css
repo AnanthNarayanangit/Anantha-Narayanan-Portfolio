@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+/*
+  MIDNIGHT ARCHIVE — design tokens.
+  Component class names (bg-ink, text-signal, border-line, etc.) are
+  unchanged from the previous palette; only the underlying values move to
+  the midnight-navy / antique-gold system so the whole site retints at once.
+*/
+@theme {
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-ink: #07111f; /* primary background — deep midnight navy */
+  --color-charcoal: #0b1726; /* secondary background */
+  --color-graphite: #101f31; /* surface */
+  --color-line: #23354a; /* border */
+  --color-paper: #f4f0e8; /* warm ivory — primary text */
+  --color-muted: #91a0b3; /* muted slate — secondary text */
+  --color-signal: #d6b56a; /* antique gold — primary accent */
+  --color-signal-dim: #8a713f; /* dimmed gold */
+  --color-teal: #4fa6a0; /* muted teal — secondary accent */
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+::selection {
+  background: var(--color-signal);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-signal-dim);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.label-meta {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.container-edit {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .container-edit {
+    padding-inline: 3rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container-edit {
+    padding-inline: 5rem;
+  }
+}
+
+.archive-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-signal);
+}
+
+.archive-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  /* Layered technical-blueprint texture: dots -> fine grid -> major grid -> soft vignette.
+     Each layer bakes its own low alpha directly (rgba of --color-line, #23354a) so layers
+     never compound through a shared element opacity and wash each other out. */
+  background-image:
+    radial-gradient(rgba(35, 53, 74, 0.45) 1px, transparent 1.5px),
+    linear-gradient(rgba(35, 53, 74, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(35, 53, 74, 0.07) 1px, transparent 1px),
+    linear-gradient(rgba(35, 53, 74, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(35, 53, 74, 0.16) 1px, transparent 1px),
+    radial-gradient(ellipse at 20% 0%, rgba(214, 181, 106, 0.05), transparent 55%),
+    radial-gradient(ellipse at 100% 30%, rgba(79, 166, 160, 0.04), transparent 50%);
+  background-size:
+    16px 16px,
+    16px 16px,
+    16px 16px,
+    64px 64px,
+    64px 64px,
+    100% 100%,
+    100% 100%;
+}
+
+.divider-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-line) 20%, var(--color-line) 80%, transparent);
+}
+
+.monogram-mark {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
